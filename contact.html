@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>コメント - 地域貢献Webサイト</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f0fff0;
+            color: #333;
+            /* 下までスクロールできるように余白を追加 */
+            padding-bottom: 40px; 
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo {
+            background-color: #20c997;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+        .site-title { flex-grow: 1; text-align: center; }
+        .nav-icons { display: flex; gap: 20px; }
+        .icon-link { text-decoration: none; font-size: 24px; color: #ccc; }
+        .icon-link.active { color: #20c997; }
+
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            color: #20c997;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* フォームのスタイル */
+        .form-card {
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .form-group label span {
+            color: #ff4d4f;
+            margin-left: 5px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background-color: #fff;
+            box-sizing: border-box;
+            font-size: 16px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* ボタンが途切れないように調整 */
+        .submit-btn-container {
+            margin-top: 30px;
+            padding-bottom: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            /* Figmaのデザインに合わせたグラデーション */
+            background: linear-gradient(90deg, #20c997, #5d9cec);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(93, 156, 236, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">金</div>
+        <div class="site-title">地域と共に</div>
+        <nav class="nav-icons">
+            <a href="index.html" class="icon-link">🏠</a> 
+            <a href="map.html" class="icon-link">📍</a> 
+            <a href="events.html" class="icon-link">📅</a> 
+            <a href="contact.html" class="icon-link active">💬</a> 
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="page-title">未来へ</h2>
+        <p class="subtitle">
+            地域の皆様とご一緒に。ご意見・ご要望を、地域をより良くするために活用させていただきます。
+        </p>
+
+        <div class="form-card">
+            <form id="commentForm">
+                <div class="form-group">
+                    <label>お名前 (任意)</label>
+                    <input type="text" placeholder="山田 太郎">
+                </div>
+
+                <div class="form-group">
+                    <label>コメント<span>*</span></label>
+                    <textarea rows="6" placeholder="地域への想いやご要望をお聞かせください..." required></textarea>
+                </div>
+
+                <div class="submit-btn-container">
+                    <button type="submit" class="submit-btn">
+                        <span✈️</span> 送信する
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('commentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // 予約の時と同様の完了メッセージ
+            alert('コメントありがとうございました。参考にさせていただきます。');
+            // ホーム画面に戻る
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

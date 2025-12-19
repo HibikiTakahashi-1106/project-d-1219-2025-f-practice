@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>イベント予約 - 地域貢献Webサイト</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f0fff0;
+            color: #333;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo {
+            background-color: #20c997;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+        .site-title { flex-grow: 1; text-align: center; }
+        .nav-icons { display: flex; gap: 20px; }
+        .icon-link { text-decoration: none; font-size: 24px; color: #ccc; }
+        .icon-link.active { color: #20c997; }
+
+        .container { padding: 20px; max-width: 500px; margin: 0 auto; }
+
+        /* イベント概要部分 */
+        .event-summary {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .category-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #20c997;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .event-title { font-size: 20px; font-weight: bold; margin-bottom: 15px; margin-top: 0; }
+        .event-info { list-style: none; padding: 0; font-size: 14px; color: #666; }
+        .event-info li { margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+
+        /* 予約フォーム部分 */
+        .form-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .form-title { font-size: 22px; font-weight: bold; color: #333; margin-bottom: 20px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 14px; }
+        .form-group label span { color: #ff4d4f; margin-left: 4px; }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #20c997, #5d9cec);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(32, 201, 151, 0.3);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">金</div>
+        <div class="site-title">地域と共に</div>
+        <nav class="nav-icons">
+            <a href="index.html" class="icon-link">🏠</a> 
+            <a href="map.html" class="icon-link">📍</a> 
+            <a href="events.html" class="icon-link active">📅</a> 
+            <a href="contact.html" class="icon-link">💬</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="event-summary">
+            <span class="category-tag">教育</span>
+            <h2 class="event-title">金融リテラシー講座</h2>
+            <ul class="event-info">
+                <li>📅 2025年12月15日 14:00-16:00</li>
+                <li>📍 北上市民ホール</li>
+                <li>👤 定員30名</li>
+            </ul>
+        </section>
+
+        <section class="form-card">
+            <h3 class="form-title">予約情報入力</h3>
+            <form id="reserveForm">
+                <div class="form-group">
+                    <label>お名前<span>*</span></label>
+                    <input type="text" placeholder="山田 太郎" required>
+                </div>
+                <div class="form-group">
+                    <label>メールアドレス<span>*</span></label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>電話番号<span>*</span></label>
+                    <input type="tel" placeholder="090-1234-5678" required>
+                </div>
+                <div class="form-group">
+                    <label>参加人数<span>*</span></label>
+                    <select required>
+                        <option value="1">1名</option>
+                        <option value="2">2名</option>
+                        <option value="3">3名</option>
+                        <option value="4">4名</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">予約を確定する</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('reserveForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('予約を受け付けました！イベント当日にお会いできるのを楽しみにしています。');
+            window.location.href = 'events.html';
+        });
+    </script>
+</body>
+</html>

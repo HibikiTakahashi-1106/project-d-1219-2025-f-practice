@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ホーム - 地域貢献Webサイト</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f0fff0;
+            color: #333;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo {
+            background-color: #20c997;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+        .site-title { flex-grow: 1; text-align: center; }
+        .nav-icons { display: flex; gap: 20px; }
+        .icon-link { text-decoration: none; font-size: 24px; color: #ccc; }
+        .icon-link.active { color: #20c997; }
+
+        .container { padding: 20px; max-width: 500px; margin: 0 auto; }
+
+        /* 実績バッジ */
+        .stats-summary {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .stat-badge {
+            background-color: white;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .stat-badge span { color: #20c997; }
+
+        /* メインビジュアル */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            border-radius: 25px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .hero img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.4));
+        }
+        .hero-text { color: white; font-size: 22px; font-weight: bold; margin: 0; }
+        .hero-subtext { color: #d1d1d1; font-size: 14px; margin-top: 5px; }
+
+        /* 実績カード */
+        .card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .tab-menu {
+            display: flex;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            padding: 5px;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #888;
+            transition: 0.3s;
+        }
+        .tab.active {
+            background: linear-gradient(90deg, #20c997, #5d9cec);
+            color: white;
+        }
+        .total-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #20c997;
+            margin: 15px 0;
+        }
+        .amount-subtext {
+            font-size: 13px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">金</div>
+        <div class="site-title">地域と共に</div>
+        <nav class="nav-icons">
+            <a href="index.html" class="icon-link active">🏠</a> 
+            <a href="map.html" class="icon-link">📍</a> 
+            <a href="events.html" class="icon-link">📅</a> 
+            <a href="contact.html" class="icon-link">💬</a> 
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="stats-summary">
+            <div class="stat-badge">👤 支援者 <span>1,250人</span></div>
+            <div class="stat-badge">📂 プロジェクト <span>12件</span></div>
+        </div>
+
+        <div class="hero">
+            <img src="https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?q=80&w=1000" alt="風景">
+            <div class="hero-overlay">
+                <p class="hero-text">あなたのお金が<br>地域を支えています</p>
+                <p class="hero-subtext">一緒に未来を創りましょう</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tab-menu">
+                <div id="tab2024" class="tab active" onclick="showStats('2024')">2024年実績</div>
+                <div id="tab2025" class="tab" onclick="showStats('2025')">2025年リアルタイム</div>
+            </div>
+            
+            <div style="font-size: 14px; color: #666;">📈 地域貢献総額</div>
+            
+            <div id="amountDisplay" class="total-amount">¥2,977万円</div>
+            <div id="yearLabel" class="amount-subtext">2024年度実績</div>
+        </div>
+    </main>
+
+    <script>
+        function showStats(year) {
+            const amountDisp = document.getElementById('amountDisplay');
+            const yearLabel = document.getElementById('yearLabel');
+            const tab2024 = document.getElementById('tab2024');
+            const tab2025 = document.getElementById('tab2025');
+
+            if (year === '2024') {
+                // 2024年のデータを表示
+                amountDisp.innerText = '¥2,977万円';
+                yearLabel.innerText = '2024年度実績';
+                tab2024.classList.add('active');
+                tab2025.classList.remove('active');
+            } else {
+                // 2025年のデータを表示
+                amountDisp.innerText = '¥542万円';
+                yearLabel.innerText = '2025年度 現在の速報値';
+                tab2025.classList.add('active');
+                tab2024.classList.remove('active');
+            }
+        }
+    </script>
+
+</body>
+</html>

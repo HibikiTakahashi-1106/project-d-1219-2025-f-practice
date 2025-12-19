@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地域貢献Webサイト - 地域別実績</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f0fff0;
+            color: #333;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo {
+            background-color: #20c997;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+        .site-title {
+            flex-grow: 1;
+            text-align: center;
+        }
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+        .icon-link {
+            text-decoration: none;
+            font-size: 24px;
+            color: #ccc;
+        }
+        .icon-link.active {
+            color: #20c997;
+        }
+        .container {
+            padding: 20px;
+            max-width: 500px; /* スマホ風の幅に制限して中央寄せ */
+            margin: 0 auto;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            color: #20c997;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        /* ★図全体を中央に寄せるための設定★ */
+        .area-visualization {
+            position: relative;
+            height: 320px; /* 高さを少し広げました */
+            margin: 0 auto 40px auto;
+            width: 100%;
+            display: flex;
+            justify-content: center; /* 横方向の中央 */
+        }
+
+        .area-block {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            width: 150px; /* サイズを統一 */
+            height: 110px;
+            border-radius: 20px; /* 角をさらに丸く */
+            box-shadow: 4px 4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* ★各ブロックの配置（左下から右上への階段状）★ */
+
+        /* 花巻市 (黄色) - 右上 */
+        .hanamaki {
+            background-color: #ffcc5c;
+            top: 10px;
+            right: 10%; /* 右端から10%の位置 */
+            z-index: 1;
+        }
+
+        /* 北上市 (水色) - 中央 */
+        .kitakami {
+            background-color: #64e3ff;
+            top: 100px; /* 花巻より少し下 */
+            left: 50%;
+            transform: translateX(-50%); /* 画面の真ん中 */
+            z-index: 2; /* 真ん中に重ねる */
+        }
+
+        /* 金ケ崎町 (ピンク) - 左下 */
+        .kanegasaki {
+            background-color: #ff9fb2;
+            top: 190px; /* 北上よりさらに下 */
+            left: 10%; /* 左端から10%の位置 */
+            z-index: 3; /* 一番手前 */
+        }
+
+        /* リスト部分 */
+        .area-details-list {
+            list-style: none;
+            padding: 0;
+        }
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 15px;
+            background-color: white;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .area-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+        .amount { font-weight: bold; color: #333; flex-grow: 1; text-align: right; margin-right: 15px; }
+        .count { color: #5d9cec; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">金</div>
+        <div class="site-title">地域と共に</div>
+        <nav class="nav-icons">
+            <a href="index.html" class="icon-link">🏠</a> 
+            <a href="map.html" class="icon-link active">📍</a>
+            <a href="events.html" class="icon-link">📅</a> 
+            <a href="contact.html" class="icon-link">💬</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="page-title">地域別支援実績</h2>
+
+        <div class="area-visualization">
+            <div class="area-block hanamaki">
+                <div>花巻市</div>
+                <div style="font-size: 0.9em; opacity: 0.9;">¥987万円</div>
+            </div>
+            <div class="area-block kitakami">
+                <div>北上市</div>
+                <div style="font-size: 0.9em; opacity: 0.9;">¥1,234万円</div>
+            </div>
+            <div class="area-block kanegasaki">
+                <div>金ケ崎町</div>
+                <div style="font-size: 0.9em; opacity: 0.9;">¥756万円</div>
+            </div>
+        </div>
+
+        <div class="area-details-list">
+            <div class="detail-item">
+                <div class="area-name"><div class="color-dot" style="background-color: #64e3ff;"></div> 北上市</div>
+                <div class="amount">¥1,234万円</div>
+                <div class="count">45件</div>
+            </div>
+            <div class="detail-item">
+                <div class="area-name"><div class="color-dot" style="background-color: #ffcc5c;"></div> 花巻市</div>
+                <div class="amount">¥987万円</div>
+                <div class="count">38件</div>
+            </div>
+            <div class="detail-item">
+                <div class="area-name"><div class="color-dot" style="background-color: #ff9fb2;"></div> 金ケ崎町</div>
+                <div class="amount">¥756万円</div>
+                <div class="count">28件</div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
